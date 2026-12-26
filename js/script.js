@@ -1,94 +1,116 @@
-/* ==========================================================
-   script.js - shared by all pages. Each block only runs if
-   the page contains the element it needs.
-   ========================================================== */
+/* Shared JavaScript for the personal website. */
 
-/* 1. Footer year: writes the current year into <span id="year"> */
-const y = document.getElementById("year");
-if (y) y.textContent = new Date().getFullYear();
+/* Update the footer year automatically. */
+const yearElement = document.getElementById("year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
 
-/* 2. QUIZ (page quiz.html)
-   WHAT: 12 multiple-choice questions about web development.
-   HOW: each question = [text, [options], index of the right option].
-        JS builds the form, then on "submit" counts the points and
-        shows the score + the list of correct answers. */
-const questions = [
+/* 12-question quiz about HTML, CSS and JavaScript. */
+const quizQuestions = [
   ["What does HTML stand for?", ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language"], 0],
-  ["Which semantic tag holds the navigation menu?", ["<menu>", "<nav>", "<div>"], 1],
-  ["Which tag holds the main unique content of a page?", ["<main>", "<body>", "<footer>"], 0],
-  ["Which attribute gives alternative text to an image?", ["title", "src", "alt"], 2],
+  ["Which semantic tag contains the navigation links?", ["<menu>", "<nav>", "<div>"], 1],
+  ["Which tag contains the main content of a page?", ["<main>", "<body>", "<footer>"], 0],
+  ["Which image attribute provides alternative text?", ["title", "src", "alt"], 2],
   ["What does CSS stand for?", ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style System"], 1],
-  ["Which CSS selector targets the class 'box'?", ["#box", "box", ".box"], 2],
-  ["Which CSS property changes the text colour?", ["color", "font-color", "text-style"], 0],
-  ["Which CSS module aligns items in a row or column?", ["Flexbox", "Float", "Table"], 0],
-  ["Which tag is the largest heading?", ["<h6>", "<h1>", "<head>"], 1],
-  ["Which keyword declares a constant in JavaScript?", ["var", "let", "const"], 2],
+  ["Which selector targets an element with class='box'?", ["#box", "box", ".box"], 2],
+  ["Which CSS property changes text colour?", ["color", "font-color", "text-style"], 0],
+  ["Which CSS layout system can align items in a row or column?", ["Flexbox", "Float", "Table"], 0],
+  ["Which tag represents the largest HTML heading?", ["<h6>", "<h1>", "<head>"], 1],
+  ["Which JavaScript keyword declares a constant?", ["var", "let", "const"], 2],
   ["Which method selects an element by its id?", ["document.getElementById()", "document.query()", "window.find()"], 0],
-  ["Which event fires when a form is sent?", ["click", "submit", "load"], 1]
+  ["Which event occurs when a form is submitted?", ["click", "submit", "load"], 1]
 ];
 
 const quizForm = document.getElementById("quizForm");
+
 if (quizForm) {
-  // Build the questions (radio buttons) inside <div id="questions">
-  const box = document.getElementById("questions");
-  questions.forEach((q, i) => {
-    const opts = q[1].map((o, j) =>
-      `<label><input type="radio" name="q${i}" value="${j}"> ${o.replace(/</g, "&lt;")}</label>`).join("");
-    box.innerHTML += `<fieldset><legend>${i + 1}. ${q[0]}</legend>${opts}</fieldset>`;
+  const questionsContainer = document.getElementById("questions");
+  const resultElement = document.getElementById("result");
+  const correctionsList = document.getElementById("corrections");
+
+  quizQuestions.forEach((question, questionIndex) => {
+    const fieldset = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = (questionIndex + 1) + ". " + question[0];
+    fieldset.appendChild(legend);
+
+    question[1].forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+
+      input.type = "radio";
+      input.name = "question" + questionIndex;
+      input.value = optionIndex;
+      input.required = false;
+
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(" " + option));
+      fieldset.appendChild(label);
+    });
+
+    questionsContainer.appendChild(fieldset);
   });
 
-  // On validation: compute the score and show the corrections
-  quizForm.addEventListener("submit", e => {
-    e.preventDefault();                       // stay on the page
-    let score = 0, corr = "";
-    questions.forEach((q, i) => {
-      const a = quizForm.querySelector(`input[name=q${i}]:checked`);
-      const good = a && Number(a.value) === q[2];
-      if (good) score++;
-      corr += `<li class="${good ? "ok" : "ko"}">${i + 1}. ${good ? "Correct" : "Wrong"} - answer: ${q[1][q[2]].replace(/</g, "&lt;")}</li>`;
+  quizForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    let score = 0;
+    correctionsList.replaceChildren();
+
+    quizQuestions.forEach((question, questionIndex) => {
+      const selected = quizForm.querySelector(
+        'input[name="question' + questionIndex + '"]:checked'
+      );
+      const isCorrect = selected !== null &&
+        Number(selected.value) === question[2];
+
+      if (isCorrect) score++;
+
+      const correction = document.createElement("li");
+      correction.className = isCorrect ? "ok" : "ko";
+      correction.textContent =
+        (questionIndex + 1) + ". " +
+        (isCorrect ? "Correct" : "Incorrect") +
+        " — correct answer: " + question[1][question[2]];
+      correctionsList.appendChild(correction);
     });
-    document.getElementById("result").textContent =
-      `Your score: ${score}/${questions.length} (${(score * 20 / questions.length).toFixed(1)}/20)`;
-    document.getElementById("corrections").innerHTML = corr;
+
+    const scoreOutOfTwenty = (score * 20 / quizQuestions.length).toFixed(1);
+    resultElement.textContent =
+      "Your result: " + score + "/" + quizQuestions.length +
+      " — " + scoreOutOfTwenty + "/20.";
   });
 }
 
-/* 3. CONTACT FORM (page contact.html)
-   WHAT: checks the fields, then opens the visitor's mail app
-   (action="mailto:...") to send me an email. */
+/* Contact form: validate the message and open the visitor's email app. */
 const contactForm = document.getElementById("contactForm");
+
 if (contactForm) {
-  contactForm.addEventListener("submit", e => {
-    const msg = document.getElementById("formMsg");
-    if (contactForm.message.value.trim().length < 10) {
-      e.preventDefault();                     // block sending
-      msg.textContent = "Please write a message of at least 10 characters.";
-      msg.className = "ko";
-    } else {
-      msg.textContent = "Opening your email application...";
-      msg.className = "ok";
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const feedback = document.getElementById("formMsg");
+
+    if (message.length < 10) {
+      feedback.textContent = "Please write a message containing at least 10 characters.";
+      feedback.className = "ko";
+      return;
     }
-  });
-}
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
 
-if (lightbox && lightboxImg) {
-  document.querySelectorAll(".diploma-thumb").forEach(img => {
-    img.addEventListener("click", () => {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightbox.classList.add("active");
-    });
-  });
+    const emailSubject = encodeURIComponent(subject || "Message from personal website");
+    const emailBody = encodeURIComponent(
+      "Name: " + name + "\nEmail: " + email + "\n\n" + message
+    );
 
-  lightbox.addEventListener("click", () => {
-    lightbox.classList.remove("active");
-  });
+    feedback.textContent = "Opening your default email application...";
+    feedback.className = "ok";
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      lightbox.classList.remove("active");
-    }
+    window.location.href =
+      "mailto:hammamik99@gmail.com?subject=" + emailSubject + "&body=" + emailBody;
   });
 }
