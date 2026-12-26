@@ -1,156 +1,131 @@
-/* ==========================================================
-   style.css - ONE stylesheet shared by ALL pages.
-   WHY: the brief says every page must reference a CSS file.
-   HOW: each page has <link rel="stylesheet" href="css/style.css">
-   ========================================================== */
-
-/* ==========================================================
-   1. COLOUR VARIABLES
-   Stores reusable brand colours in :root so changing a hex 
-   code here updates it across the entire website.
-   ========================================================== */
+/* Shared stylesheet for all pages of the personal website. */
 :root {
-  --ink: #14213d;     /* Dark navy blue used for main text and header background */
-  --paper: #eef2f6;   /* Soft light grey-blue used for the page background */
-  --card: #fff;       /* Pure white used for content section cards */
-  --accent: #0f766e;  /* Teal green used for links, buttons, and section borders */
-  --sun: #f2b705;     /* Bright yellow/gold used for highlights, borders, and focus outlines */
-  --muted: #5a6678;   /* Muted slate grey used for secondary text like dates and captions */
+  --ink: #14213d;
+  --paper: #eef2f6;
+  --card: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #0b5a54;
+  --sun: #f2b705;
+  --muted: #5a6678;
+  --border: #d5dde7;
 }
 
-/* ==========================================================
-   2. BASE STYLES
-   Sets default layout rules, fonts, and element styles.
-   ========================================================== */
+* { box-sizing: border-box; }
 
-/* Forces padding and borders to stay inside an element's total width/height */
-* {
-  box-sizing: border-box;
-}
+html { scroll-behavior: smooth; }
 
-/* Sets page defaults: removes outer margin, sets sans-serif font, background, text color, and line spacing */
 body {
   margin: 0;
-  font-family: system-ui, Segoe UI, Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   background: var(--paper);
   color: var(--ink);
   line-height: 1.6;
 }
 
-/* Gives all main headings a classic serif font and tighter line spacing */
 h1, h2, h3 {
-  font-family: Georgia, serif;
-  line-height: 1.2;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
 }
 
-/* Colours all standard hyperlinks using the teal accent variable */
-a {
-  color: var(--accent);
+h1 { font-size: 1.7rem; }
+h2 { margin-top: 0; font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
 }
 
-/* Makes images responsive (never wider than their container) with rounded corners and a subtle border */
 img {
+  display: block;
   max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  border: 1px solid #cdd5df;
-  background: #dfe6ee; /* Placeholder background visible while an image loads */
 }
 
-/* ==========================================================
-   3. HEADER + NAVIGATION MENU
-   Styles the top banner and responsive navigation links.
-   ========================================================== */
-
-/* Dark navy top bar with white text, inner spacing, and a gold bottom border */
 header {
-  background: var(--ink);
-  color: #fff;
   padding: 1rem 1.5rem;
+  color: #ffffff;
+  background: var(--ink);
   border-bottom: 4px solid var(--sun);
 }
 
-/* Removes top margin on the site title inside the header and sets its size */
-header h1 {
-  margin: 0 0 .6rem;
-  font-size: 1.6rem;
-}
+header h1 { margin: 0 0 .7rem; }
 
-/* Arranges nav links in a horizontal row that wraps cleanly onto new lines on small screens */
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: .3rem .9rem;
+  gap: .35rem 1rem;
 }
 
-/* Styles nav links in light grey-blue, removes underline, and reserves space for a bottom border */
 nav a {
-  color: #cfd8e6;
+  padding: .25rem 0;
+  color: #dce5f0;
   text-decoration: none;
-  padding: .2rem 0;
   border-bottom: 2px solid transparent;
 }
 
-/* Turns nav link text white and adds a gold underline when hovered or on the active page */
-nav a:hover, nav a[aria-current] {
-  color: #fff;
+nav a:hover,
+nav a[aria-current="page"] {
+  color: #ffffff;
   border-color: var(--sun);
 }
 
-/* Accessibility: adds a bright gold outline when navigating interactive elements via keyboard (Tab key) */
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--sun);
-  outline-offset: 2px;
-}
-
-/* ==========================================================
-   4. MAIN CONTENT AREA & HERO SECTION
-   Centers the page content and styles white content cards.
-   ========================================================== */
-
-/* Centers the main content column, caps its width at 900px, and adds side padding */
 main {
-  max-width: 900px;
+  width: min(100% - 2rem, 960px);
   margin: 2rem auto;
-  padding: 0 1.2rem;
 }
 
-/* Turns each <section> into a white rounded card with a thick teal accent bar on the left */
 section {
+  margin-bottom: 1.25rem;
+  padding: 1.35rem 1.5rem;
   background: var(--card);
-  border-radius: 10px;
-  padding: 1.2rem 1.5rem;
-  margin-bottom: 1.2rem;
   border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(20, 33, 61, .06);
 }
 
-/* Places hero image and intro text side-by-side, wrapping vertically on mobile screens */
+section p:last-child { margin-bottom: 0; }
+
+article {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+article h3 { margin-top: 0; }
+
 .hero {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
   align-items: center;
+  gap: 1.5rem;
 }
 
-/* Crops the hero profile photo into a 180x180px circle without stretching it */
 .hero img {
+  flex: 0 0 180px;
   width: 180px;
   height: 180px;
   object-fit: cover;
   border-radius: 50%;
 }
 
-/* Adds spacing and bold weight to social media links */
-.social a {
-  margin-right: 1rem;
-  font-weight: 600;
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 1.2rem;
 }
 
-/* ==========================================================
-   5. REUSABLE BLOCKS: SKILL TAGS, FIGURES, QUIZ, FORMS & FOOTER
-   Components used across multiple pages.
-   ========================================================== */
+.social a { font-weight: 600; }
 
-/* Arranges skill list items into a wrapping flex row without bullet points */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -159,195 +134,208 @@ section {
   list-style: none;
 }
 
-/* Styles each skill item as a light-teal pill badge */
 .tags li {
-  background: #e1f0ee;
+  padding: .25rem .75rem;
   color: #0b514b;
-  padding: .2rem .7rem;
-  border-radius: 99px;
-  font-size: .9rem;
+  background: #e1f0ee;
+  border-radius: 999px;
+  font-size: .92rem;
 }
 
-/* Removes default side margins on <figure> blocks and adds bottom spacing */
-figure {
-  margin: 0 0 1rem;
-}
-
-/* Styles image captions in muted grey and slightly smaller text */
-figcaption {
+.date, .note, figcaption {
   color: var(--muted);
-  font-size: .9rem;
+  font-size: .92rem;
 }
 
-/* Styles date labels in muted grey and slightly smaller text */
-.date {
-  color: var(--muted);
-  font-size: .9rem;
+.note { margin-top: .75rem; }
+
+.table-wrap { width: 100%; overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: .75rem 0;
+  background: #ffffff;
 }
 
-/* Adds a subtle rounded border around form groups */
-fieldset {
-  border: 1px solid #cdd5df;
+caption {
+  padding: .5rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+th, td {
+  padding: .7rem;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+th { color: #ffffff; background: var(--ink); }
+tbody tr:nth-child(even) { background: #f3f6f9; }
+
+.diploma-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.diploma-grid figure { margin: 0; }
+.thumb {
+  width: 140px;
+  max-height: 180px;
+  object-fit: contain;
+  transition: transform .2s ease;
+}
+.thumb:hover { transform: scale(1.03); }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.gallery figure {
+  margin: 0;
+  padding: .75rem;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  margin-bottom: 1rem;
 }
 
-/* Makes form labels stack on their own line with slight vertical spacing */
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+figcaption { padding-top: .45rem; }
+
+.zoom {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, .85);
+}
+
+.zoom:target { display: flex; }
+
+.zoom img {
+  max-width: 92vw;
+  max-height: 90vh;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.exp-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.exp-title h3 { margin-bottom: .25rem; }
+
+.company-logo {
+  width: auto;
+  max-width: 130px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.event-logo {
+  width: auto;
+  max-width: 150px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--sun);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+}
+
+.testimonial-author { font-weight: 600; }
+
+form { max-width: 680px; }
+.form-group { margin-bottom: 1rem; }
+
 label {
   display: block;
-  margin: .25rem 0;
+  margin-bottom: .35rem;
+  font-weight: 600;
 }
 
-/* Makes text inputs, email fields, and textareas full-width with rounded borders and matching page font */
-input[type=text], input[type=email], textarea {
+input[type="text"],
+input[type="email"],
+textarea {
+  display: block;
   width: 100%;
-  padding: .5rem;
+  padding: .65rem .75rem;
+  color: var(--ink);
+  background: #ffffff;
   border: 1px solid #9aa7b8;
   border-radius: 6px;
   font: inherit;
 }
 
-/* Styles buttons with the teal accent colour, white text, rounded corners, and pointer cursor */
+textarea { resize: vertical; }
+
+fieldset {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+legend { padding: 0 .35rem; font-weight: 600; }
+fieldset label { font-weight: 400; }
+fieldset input { margin-right: .4rem; }
+
 button {
+  padding: .65rem 1.25rem;
+  color: #ffffff;
   background: var(--accent);
-  color: #fff;
   border: 0;
-  padding: .6rem 1.4rem;
   border-radius: 6px;
   font: inherit;
   cursor: pointer;
 }
 
-/* Darkens the button slightly when hovered */
-button:hover {
-  background: #0b5a54;
-}
+button:hover { background: var(--accent-dark); }
 
-/* Feedback text colours for quiz/form validation (green for correct/success, red for wrong/error) */
-.ok {
-  color: #0a7a3d;
-}
+.ok { color: #08743b; }
+.ko { color: #b3261e; }
+#result { font-weight: 700; }
 
-.ko {
-  color: #b3261e;
-}
-
-/* Makes quiz/form result messages bold */
-#result {
-  font-weight: 600;
-}
-
-/* Centers the page footer in muted grey text */
 footer {
-  text-align: center;
+  padding: 1.25rem;
   color: var(--muted);
-  padding: 1.5rem;
+  text-align: center;
   font-size: .9rem;
 }
 
-/* ==========================================================
-   6. PHOTO GALLERY, LIGHTBOX ZOOM & EXPERIENCE LOGOS
-   Styles for the passions gallery, CSS-only image zoom, and logos.
-   ========================================================== */
+footer p { margin: 0; }
 
-/* Creates a responsive grid that automatically fits as many 200px+ columns as possible per row */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+@media (max-width: 620px) {
+  header { padding: 1rem; }
+  header h1 { font-size: 1.4rem; }
+  main { width: min(100% - 1rem, 960px); margin: 1rem auto; }
+  section { padding: 1rem; }
+  .hero { flex-direction: column; align-items: flex-start; }
+  .hero img { align-self: center; }
+  nav { gap: .35rem .75rem; }
+  th, td { padding: .5rem; }
 }
 
-/* Forces all gallery images to uniform 180px height and crops neatly without distortion */
-.gallery img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-/* Styles quotes with a gold left accent bar, serif font, and slightly larger text */
-blockquote {
-  margin: 0 0 1rem;
-  padding-left: 1rem;
-  border-left: 4px solid var(--sun);
-  font-family: Georgia, serif;
-  font-size: 1.1rem;
-}
-
-/* Sets thumbnail image width to 140px and smoothly animates hover effects over 0.2s */
-.thumb {
-  width: 140px;
-  border-radius: 6px;
-  transition: 0.2s;
-}
-
-/* Slightly enlarges thumbnail images by 5% on mouse hover */
-.thumb:hover {
-  transform: scale(1.05);
-}
-
-/* Full-screen dark overlay lightbox (hidden by default until targeted via URL #id) */
-.zoom {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.8);
-  justify-content: center;
-  align-items: center;
-}
-
-/* Displays and centers the full-screen lightbox when its anchor link is clicked */
-.zoom:target {
-  display: flex;
-}
-
-/* Ensures the enlarged lightbox image fits within 90% of the screen width and height */
-.zoom img {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 8px;
-}
-
-/* Aligns experience/education titles and company logos horizontally, wrapping on small screens */
-.exp-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* Caps company logo height at 36px while keeping original proportions */
-.company-logo {
-  max-height: 36px;
-  width: auto;
-}
-
-/* Caps event logo height at 60px while keeping original proportions */
-.event-logo {
-  max-height: 60px;
-  width: auto;
-}
-/* Matches the clean circular style of your Home page profile photo */
-.gallery img {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  object-position: center top; /* Keeps heads/faces nicely framed */
-  border-radius: 50%;          /* Makes it a perfect circle (same width & height) */
-  border: 1px solid #cdd5df;   /* Subtle thin border matching your Home photo */
-  display: block;
-  margin: 0 auto 0.5rem;       /* Centers the circle above its caption */
-  transition: transform 0.2s ease;
-}
-
-/* Gentle zoom when hovering over a photo */
-.gallery img:hover {
-  transform: scale(1.04);
-}
-
-/* Centers the caption text directly below each circle */
-.gallery figure {
-  text-align: center;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
