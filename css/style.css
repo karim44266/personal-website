@@ -1,0 +1,353 @@
+/* ==========================================================
+   style.css - ONE stylesheet shared by ALL pages.
+   WHY: the brief says every page must reference a CSS file.
+   HOW: each page has <link rel="stylesheet" href="css/style.css">
+   ========================================================== */
+
+/* ==========================================================
+   1. COLOUR VARIABLES
+   Stores reusable brand colours in :root so changing a hex 
+   code here updates it across the entire website.
+   ========================================================== */
+:root {
+  --ink: #14213d;     /* Dark navy blue used for main text and header background */
+  --paper: #eef2f6;   /* Soft light grey-blue used for the page background */
+  --card: #fff;       /* Pure white used for content section cards */
+  --accent: #0f766e;  /* Teal green used for links, buttons, and section borders */
+  --sun: #f2b705;     /* Bright yellow/gold used for highlights, borders, and focus outlines */
+  --muted: #5a6678;   /* Muted slate grey used for secondary text like dates and captions */
+}
+
+/* ==========================================================
+   2. BASE STYLES
+   Sets default layout rules, fonts, and element styles.
+   ========================================================== */
+
+/* Forces padding and borders to stay inside an element's total width/height */
+* {
+  box-sizing: border-box;
+}
+
+/* Sets page defaults: removes outer margin, sets sans-serif font, background, text color, and line spacing */
+body {
+  margin: 0;
+  font-family: system-ui, Segoe UI, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* Gives all main headings a classic serif font and tighter line spacing */
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  line-height: 1.2;
+}
+
+/* Colours all standard hyperlinks using the teal accent variable */
+a {
+  color: var(--accent);
+}
+
+/* Makes images responsive (never wider than their container) with rounded corners and a subtle border */
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #cdd5df;
+  background: #dfe6ee; /* Placeholder background visible while an image loads */
+}
+
+/* ==========================================================
+   3. HEADER + NAVIGATION MENU
+   Styles the top banner and responsive navigation links.
+   ========================================================== */
+
+/* Dark navy top bar with white text, inner spacing, and a gold bottom border */
+header {
+  background: var(--ink);
+  color: #fff;
+  padding: 1rem 1.5rem;
+  border-bottom: 4px solid var(--sun);
+}
+
+/* Removes top margin on the site title inside the header and sets its size */
+header h1 {
+  margin: 0 0 .6rem;
+  font-size: 1.6rem;
+}
+
+/* Arranges nav links in a horizontal row that wraps cleanly onto new lines on small screens */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .9rem;
+}
+
+/* Styles nav links in light grey-blue, removes underline, and reserves space for a bottom border */
+nav a {
+  color: #cfd8e6;
+  text-decoration: none;
+  padding: .2rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+/* Turns nav link text white and adds a gold underline when hovered or on the active page */
+nav a:hover, nav a[aria-current] {
+  color: #fff;
+  border-color: var(--sun);
+}
+
+/* Accessibility: adds a bright gold outline when navigating interactive elements via keyboard (Tab key) */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   4. MAIN CONTENT AREA & HERO SECTION
+   Centers the page content and styles white content cards.
+   ========================================================== */
+
+/* Centers the main content column, caps its width at 900px, and adds side padding */
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.2rem;
+}
+
+/* Turns each <section> into a white rounded card with a thick teal accent bar on the left */
+section {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.2rem;
+  border-left: 5px solid var(--accent);
+}
+
+/* Places hero image and intro text side-by-side, wrapping vertically on mobile screens */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* Crops the hero profile photo into a 180x180px circle without stretching it */
+.hero img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Adds spacing and bold weight to social media links */
+.social a {
+  margin-right: 1rem;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   5. REUSABLE BLOCKS: SKILL TAGS, FIGURES, QUIZ, FORMS & FOOTER
+   Components used across multiple pages.
+   ========================================================== */
+
+/* Arranges skill list items into a wrapping flex row without bullet points */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Styles each skill item as a light-teal pill badge */
+.tags li {
+  background: #e1f0ee;
+  color: #0b514b;
+  padding: .2rem .7rem;
+  border-radius: 99px;
+  font-size: .9rem;
+}
+
+/* Removes default side margins on <figure> blocks and adds bottom spacing */
+figure {
+  margin: 0 0 1rem;
+}
+
+/* Styles image captions in muted grey and slightly smaller text */
+figcaption {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* Styles date labels in muted grey and slightly smaller text */
+.date {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* Adds a subtle rounded border around form groups */
+fieldset {
+  border: 1px solid #cdd5df;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+/* Makes form labels stack on their own line with slight vertical spacing */
+label {
+  display: block;
+  margin: .25rem 0;
+}
+
+/* Makes text inputs, email fields, and textareas full-width with rounded borders and matching page font */
+input[type=text], input[type=email], textarea {
+  width: 100%;
+  padding: .5rem;
+  border: 1px solid #9aa7b8;
+  border-radius: 6px;
+  font: inherit;
+}
+
+/* Styles buttons with the teal accent colour, white text, rounded corners, and pointer cursor */
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: .6rem 1.4rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Darkens the button slightly when hovered */
+button:hover {
+  background: #0b5a54;
+}
+
+/* Feedback text colours for quiz/form validation (green for correct/success, red for wrong/error) */
+.ok {
+  color: #0a7a3d;
+}
+
+.ko {
+  color: #b3261e;
+}
+
+/* Makes quiz/form result messages bold */
+#result {
+  font-weight: 600;
+}
+
+/* Centers the page footer in muted grey text */
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.5rem;
+  font-size: .9rem;
+}
+
+/* ==========================================================
+   6. PHOTO GALLERY, LIGHTBOX ZOOM & EXPERIENCE LOGOS
+   Styles for the passions gallery, CSS-only image zoom, and logos.
+   ========================================================== */
+
+/* Creates a responsive grid that automatically fits as many 200px+ columns as possible per row */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+/* Forces all gallery images to uniform 180px height and crops neatly without distortion */
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Styles quotes with a gold left accent bar, serif font, and slightly larger text */
+blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--sun);
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+}
+
+/* Sets thumbnail image width to 140px and smoothly animates hover effects over 0.2s */
+.thumb {
+  width: 140px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+/* Slightly enlarges thumbnail images by 5% on mouse hover */
+.thumb:hover {
+  transform: scale(1.05);
+}
+
+/* Full-screen dark overlay lightbox (hidden by default until targeted via URL #id) */
+.zoom {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+/* Displays and centers the full-screen lightbox when its anchor link is clicked */
+.zoom:target {
+  display: flex;
+}
+
+/* Ensures the enlarged lightbox image fits within 90% of the screen width and height */
+.zoom img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 8px;
+}
+
+/* Aligns experience/education titles and company logos horizontally, wrapping on small screens */
+.exp-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Caps company logo height at 36px while keeping original proportions */
+.company-logo {
+  max-height: 36px;
+  width: auto;
+}
+
+/* Caps event logo height at 60px while keeping original proportions */
+.event-logo {
+  max-height: 60px;
+  width: auto;
+}
+/* Matches the clean circular style of your Home page profile photo */
+.gallery img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center top; /* Keeps heads/faces nicely framed */
+  border-radius: 50%;          /* Makes it a perfect circle (same width & height) */
+  border: 1px solid #cdd5df;   /* Subtle thin border matching your Home photo */
+  display: block;
+  margin: 0 auto 0.5rem;       /* Centers the circle above its caption */
+  transition: transform 0.2s ease;
+}
+
+/* Gentle zoom when hovering over a photo */
+.gallery img:hover {
+  transform: scale(1.04);
+}
+
+/* Centers the caption text directly below each circle */
+.gallery figure {
+  text-align: center;
+}
