@@ -190,24 +190,41 @@ tbody tr:nth-child(even) { background: #f3f6f9; }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
 }
 
 .gallery figure {
   margin: 0;
-  padding: .75rem;
+  padding: .85rem;
   text-align: center;
   background: #f8fafc;
   border: 1px solid var(--border);
   border-radius: 8px;
 }
 
+/* Sports photos: taller aspect ratio so action scenes aren't squished */
 .gallery img {
   width: 100%;
-  height: 180px;
+  height: 240px;
   object-fit: cover;
+  object-position: center;
+  transition: transform .2s ease;
 }
+
+/* Outdoor portrait photos: clean circles matching .hero img */
+.gallery-circle img {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-position: center top;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+}
+
 
 figcaption { padding-top: .45rem; }
 

@@ -1,84 +1,45 @@
-/* Shared JavaScript for the personal website. */
-
-/* Update the footer year automatically. */
+/* Footer: update the year automatically. */
 const yearElement = document.getElementById("year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-/* 12-question quiz about HTML, CSS and JavaScript. */
-const quizQuestions = [
-  ["What does HTML stand for?", ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language"], 0],
-  ["Which semantic tag contains the navigation links?", ["<menu>", "<nav>", "<div>"], 1],
-  ["Which tag contains the main content of a page?", ["<main>", "<body>", "<footer>"], 0],
-  ["Which image attribute provides alternative text?", ["title", "src", "alt"], 2],
-  ["What does CSS stand for?", ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style System"], 1],
-  ["Which selector targets an element with class='box'?", ["#box", "box", ".box"], 2],
-  ["Which CSS property changes text colour?", ["color", "font-color", "text-style"], 0],
-  ["Which CSS layout system can align items in a row or column?", ["Flexbox", "Float", "Table"], 0],
-  ["Which tag represents the largest HTML heading?", ["<h6>", "<h1>", "<head>"], 1],
-  ["Which JavaScript keyword declares a constant?", ["var", "let", "const"], 2],
-  ["Which method selects an element by its id?", ["document.getElementById()", "document.query()", "window.find()"], 0],
-  ["Which event occurs when a form is submitted?", ["click", "submit", "load"], 1]
-];
-
+/* Quiz: check answers, calculate score out of 20, and show corrections. */
 const quizForm = document.getElementById("quizForm");
 
 if (quizForm) {
-  const questionsContainer = document.getElementById("questions");
-  const resultElement = document.getElementById("result");
-  const correctionsList = document.getElementById("corrections");
-
-  quizQuestions.forEach((question, questionIndex) => {
-    const fieldset = document.createElement("fieldset");
-    const legend = document.createElement("legend");
-    legend.textContent = (questionIndex + 1) + ". " + question[0];
-    fieldset.appendChild(legend);
-
-    question[1].forEach((option, optionIndex) => {
-      const label = document.createElement("label");
-      const input = document.createElement("input");
-
-      input.type = "radio";
-      input.name = "question" + questionIndex;
-      input.value = optionIndex;
-      input.required = false;
-
-      label.appendChild(input);
-      label.appendChild(document.createTextNode(" " + option));
-      fieldset.appendChild(label);
-    });
-
-    questionsContainer.appendChild(fieldset);
-  });
-
   quizForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    const fieldsets = quizForm.querySelectorAll("fieldset");
+    const resultElement = document.getElementById("result");
+    const correctionsList = document.getElementById("corrections");
+
     let score = 0;
-    correctionsList.replaceChildren();
+    correctionsList.innerHTML = "";
 
-    quizQuestions.forEach((question, questionIndex) => {
-      const selected = quizForm.querySelector(
-        'input[name="question' + questionIndex + '"]:checked'
-      );
-      const isCorrect = selected !== null &&
-        Number(selected.value) === question[2];
+    fieldsets.forEach((box) => {
+      const chosen = box.querySelector("input:checked");
+      const rightInput = box.querySelector('input[data-correct="true"]');
+      const rightText = rightInput.parentElement.textContent.trim();
 
-      if (isCorrect) score++;
+      const item = document.createElement("li");
 
-      const correction = document.createElement("li");
-      correction.className = isCorrect ? "ok" : "ko";
-      correction.textContent =
-        (questionIndex + 1) + ". " +
-        (isCorrect ? "Correct" : "Incorrect") +
-        " — correct answer: " + question[1][question[2]];
-      correctionsList.appendChild(correction);
+      if (chosen === rightInput) {
+        score++;
+        item.className = "ok";
+        item.textContent = "Correct — " + rightText;
+      } else {
+        item.className = "ko";
+        item.textContent = "Incorrect — correct answer: " + rightText;
+      }
+
+      correctionsList.appendChild(item);
     });
 
-    const scoreOutOfTwenty = (score * 20 / quizQuestions.length).toFixed(1);
+    const scoreOutOfTwenty = ((score * 20) / fieldsets.length).toFixed(1);
     resultElement.textContent =
-      "Your result: " + score + "/" + quizQuestions.length +
+      "Your result: " + score + "/" + fieldsets.length +
       " — " + scoreOutOfTwenty + "/20.";
   });
 }
@@ -111,6 +72,6 @@ if (contactForm) {
     feedback.className = "ok";
 
     window.location.href =
-      "mailto:hammamik99@gmail.com?subject=" + emailSubject + "&body=" + emailBody;
+      "mailto:hammamik99@https://gmail.com" + emailSubject + "&body=" + emailBody;
   });
 }

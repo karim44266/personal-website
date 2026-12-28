@@ -23,23 +23,113 @@
       <a href="testimonial.html">IIT</a>
     </nav>
   </header>
+
   <main>
     <section>
       <h2>Web development quiz</h2>
       <p>Answer the 12 multiple-choice questions, then select <strong>Correct my quiz</strong> to see your score and the correct answers.</p>
+
       <form id="quizForm">
-        <div id="questions"></div>
+        <div id="questions">
+          <fieldset>
+            <legend>1. What does HTML stand for?</legend>
+            <label><input type="radio" name="q1" data-correct="true"> Hyper Text Markup Language</label>
+            <label><input type="radio" name="q1"> High Tech Modern Language</label>
+            <label><input type="radio" name="q1"> Home Tool Markup Language</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Which semantic tag contains the navigation links?</legend>
+            <label><input type="radio" name="q2"> &lt;menu&gt;</label>
+            <label><input type="radio" name="q2" data-correct="true"> &lt;nav&gt;</label>
+            <label><input type="radio" name="q2"> &lt;div&gt;</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Which tag contains the main content of a page?</legend>
+            <label><input type="radio" name="q3" data-correct="true"> &lt;main&gt;</label>
+            <label><input type="radio" name="q3"> &lt;body&gt;</label>
+            <label><input type="radio" name="q3"> &lt;footer&gt;</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Which image attribute provides alternative text?</legend>
+            <label><input type="radio" name="q4"> title</label>
+            <label><input type="radio" name="q4"> src</label>
+            <label><input type="radio" name="q4" data-correct="true"> alt</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>5. What does CSS stand for?</legend>
+            <label><input type="radio" name="q5"> Creative Style Sheets</label>
+            <label><input type="radio" name="q5" data-correct="true"> Cascading Style Sheets</label>
+            <label><input type="radio" name="q5"> Computer Style System</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>6. Which selector targets an element with class='box'?</legend>
+            <label><input type="radio" name="q6"> #box</label>
+            <label><input type="radio" name="q6"> box</label>
+            <label><input type="radio" name="q6" data-correct="true"> .box</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>7. Which CSS property changes text colour?</legend>
+            <label><input type="radio" name="q7" data-correct="true"> color</label>
+            <label><input type="radio" name="q7"> font-color</label>
+            <label><input type="radio" name="q7"> text-style</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>8. Which CSS layout system can align items in a row or column?</legend>
+            <label><input type="radio" name="q8" data-correct="true"> Flexbox</label>
+            <label><input type="radio" name="q8"> Float</label>
+            <label><input type="radio" name="q8"> Table</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>9. Which tag represents the largest HTML heading?</legend>
+            <label><input type="radio" name="q9"> &lt;h6&gt;</label>
+            <label><input type="radio" name="q9" data-correct="true"> &lt;h1&gt;</label>
+            <label><input type="radio" name="q9"> &lt;head&gt;</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>10. Which JavaScript keyword declares a constant?</legend>
+            <label><input type="radio" name="q10"> var</label>
+            <label><input type="radio" name="q10"> let</label>
+            <label><input type="radio" name="q10" data-correct="true"> const</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>11. Which method selects an element by its id?</legend>
+            <label><input type="radio" name="q11" data-correct="true"> document.getElementById()</label>
+            <label><input type="radio" name="q11"> document.query()</label>
+            <label><input type="radio" name="q11"> window.find()</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>12. Which event occurs when a form is submitted?</legend>
+            <label><input type="radio" name="q12"> click</label>
+            <label><input type="radio" name="q12" data-correct="true"> submit</label>
+            <label><input type="radio" name="q12"> load</label>
+          </fieldset>
+        </div>
+
         <button type="submit">Correct my quiz</button>
       </form>
+
       <div id="quizFeedback" aria-live="polite" aria-atomic="true">
         <p id="result"></p>
         <ol id="corrections"></ol>
       </div>
     </section>
   </main>
+
   <footer>
     <p>&copy; <span id="year">2026</span> Med Karim Hammami - Personal website, IIT</p>
   </footer>
+
   <script src="js/script.js"></script>
 </body>
 </html>
